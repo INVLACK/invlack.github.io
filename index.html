@@ -93,7 +93,7 @@ footer {
 <body>
 
 <header>
-  <h1>INVLACK</h1>
+  <h1>INVLACK</h1><button id="sound" style="background:none;border:0;color:#aaa;font-size:11px;letter-spacing:3px;cursor:pointer;">SOUND ON</button>
 </header>
 
 <img class="hero" src="sphere.jpg"
@@ -110,7 +110,7 @@ alt="Abstract monochrome photography">
 <section id="music">
   <h2>MUSIC</h2>
   <h3>EL JARDÍN AMPUTADO</h3>
-  <p>Forthcoming project</p>
+  <p>Forthcoming project</p><p><a href="el-jardin-amputado.html">More information</a></p>
 </section>
 
 <section id="about">
@@ -133,5 +133,19 @@ alt="Abstract monochrome photography">
 
 <footer>© 2026 INVLACK</footer>
 
-</body>
+<audio id="homeAudio" src="jardin.mp3" loop preload="metadata"></audio>
+<script>
+const audio = document.getElementById('homeAudio');
+const button = document.getElementById('sound');
+audio.volume = 0.35;
+button.onclick = async () => {
+  if (audio.paused) {
+    await audio.play();
+    button.textContent = 'SOUND OFF';
+  } else {
+    audio.pause();
+    button.textContent = 'SOUND ON';
+  }
+};
+</script></body>
 </html>

@@ -37,10 +37,42 @@ body{background:#000}main{display:block;max-width:1320px;margin:12px auto;paddin
 <footer>FORTHCOMING ALBUM<div class="credits">Photographic artwork by VORN images<br>Mastered by Marcel Scott</div>© 2026 INVLACK</footer>
 <audio id="gardenAudio" src="https://invlack.github.io/invlack.mp3" loop preload="metadata"></audio>
 <script>
-const audio=document.getElementById('gardenAudio');
-const button=document.getElementById('sound');
-audio.volume=0.35;
-button.addEventListener('click',async()=>{if(audio.paused){try{await audio.play();button.textContent='SOUND OFF';button.setAttribute('aria-pressed','true')}catch(e){button.textContent='RETRY SOUND'}}else{audio.pause();button.textContent='SOUND ON';button.setAttribute('aria-pressed','false')}});
+const audio = document.getElementById('gardenAudio');
+const button = document.getElementById('sound');
+let fade;
+
+async function startSound() {
+  clearInterval(fade);
+  audio.volume = 0;
+  try {
+    await audio.play();
+    button.textContent = 'SOUND OFF';
+    button.setAttribute('aria-pressed', 'true');
+    fade = setInterval(() => {
+      audio.volume = Math.min(0.35, audio.volume + 0.01);
+      if (audio.volume >= 0.35) clearInterval(fade);
+    }, 85);
+  } catch {
+    button.textContent = 'SOUND ON';
+  }
+}
+
+button.onclick = () => {
+  if (audio.paused) {
+    startSound();
+  } else {
+    clearInterval(fade);
+    audio.pause();
+    button.textContent = 'SOUND ON';
+    button.setAttribute('aria-pressed', 'false');
+  }
+};
+
+document.addEventListener('click', (event) => {
+  if (!button.contains(event.target) && audio.paused) {
+    startSound();
+  }
+}, { once: true, capture: true });
 </script>
 </body>
 </html>

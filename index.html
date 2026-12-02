@@ -133,19 +133,38 @@ alt="Abstract monochrome photography">
 
 <footer>© 2026 INVLACK</footer>
 
-<audio id="homeAudio" src="jardin.mp3" loop preload="metadata"></audio>
+<audio id="homeAudio" src="jardin.mp3" loop preload="auto"></audio>
 <script>
 const audio = document.getElementById('homeAudio');
 const button = document.getElementById('sound');
-audio.volume = 0.35;
-button.onclick = async () => {
-  if (audio.paused) {
+let fade;
+
+async function startSound() {
+  clearInterval(fade);
+  audio.volume = 0;
+  try {
     await audio.play();
     button.textContent = 'SOUND OFF';
+    fade = setInterval(() => {
+      audio.volume = Math.min(0.35, audio.volume + 0.01);
+      if (audio.volume >= 0.35) clearInterval(fade);
+    }, 85);
+  } catch {
+    button.textContent = 'SOUND ON';
+  }
+}
+
+button.onclick = () => {
+  if (audio.paused) {
+    startSound();
   } else {
+    clearInterval(fade);
     audio.pause();
     button.textContent = 'SOUND ON';
   }
 };
-</script></body>
+
+startSound();
+</script>
+</body>
 </html>

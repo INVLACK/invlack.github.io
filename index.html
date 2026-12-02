@@ -164,7 +164,11 @@ button.onclick = () => {
   }
 };
 
-startSound();
+document.addEventListener('click', (event) => {
+  if (!button.contains(event.target) && audio.paused) {
+    startSound();
+  }
+}, { once: true, capture: true });
 </script>
 </body>
 </html>
